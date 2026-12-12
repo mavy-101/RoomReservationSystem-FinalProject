@@ -57,20 +57,28 @@ public class ReservationApp {
         }
     }
 
-    private static void reserveRoom() {
-        Integer number = readInt("Enter room number: ");
-        if (number == null) {
-            System.out.println("Room number must be a number.");
-            return;
-        }
-        Room room = findRoom(number);
-        if (room == null) {
-            System.out.println("Room " + number + " does not exist.");
-            return;
-        }
-        if (room.isReserved()) {
-            System.out.println("Room " + number + " is already reserved.");
-            return;
+private static void reserveRoom() {
+        int number = 0;
+        Room room = null;
+
+        while (true) {
+            Integer roomInput = readInt("Enter room number: ");
+            if (roomInput == null) {
+                System.out.println("Room number must be a number.");
+                continue;
+            }
+            Room found = findRoom(roomInput);
+            if (found == null) {
+                System.out.println("Room " + roomInput + " does not exist.");
+                continue;
+            }
+            if (found.isReserved()) {
+                System.out.println("Room " + roomInput + " is already reserved, choose a vacant room.");
+                continue;
+            }
+            number = roomInput;
+            room = found;
+            break;
         }
 
         System.out.print("Enter guest name: ");
@@ -80,28 +88,38 @@ public class ReservationApp {
             return;
         }
 
-        Integer guests = readInt("Number of guests: ");
-        if (guests == null) {
-            System.out.println("Number of guests must be a number.");
-            return;
-        }
-        if (guests < 1) {
-            System.out.println("There must be at least 1 guest.");
-            return;
-        }
-        if (guests > room.getCapacity()) {
-            System.out.println("Room " + number + " only fits " + room.getCapacity() + " guest(s).");
-            return;
+        int guests = 0;
+        while (true) {
+            Integer guestInput = readInt("Number of guests: ");
+            if (guestInput == null) {
+                System.out.println("Number of guests must be a number.");
+                continue;
+            }
+            if (guestInput < 1) {
+                System.out.println("There must be at least 1 guest.");
+                continue;
+            }
+            if (guestInput > room.getCapacity()) {
+                System.out.println("Room " + number + " only fits " + room.getCapacity() + " guest(s).");
+                continue;
+            }
+            guests = guestInput;
+            break;
         }
 
-        Integer nights = readInt("Number of nights: ");
-        if (nights == null) {
-            System.out.println("Number of nights must be a number.");
-            return;
-        }
-        if (nights < 1) {
-            System.out.println("Nights must be at least 1.");
-            return;
+        int nights = 0;
+        while (true) {
+            Integer nightInput = readInt("Number of nights: ");
+            if (nightInput == null) {
+                System.out.println("Number of nights must be a number.");
+                continue;
+            }
+            if (nightInput < 1) {
+                System.out.println("Nights must be at least 1.");
+                continue;
+            }
+            nights = nightInput;
+            break;
         }
 
         Reservable reservable = room;
